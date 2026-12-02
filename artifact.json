@@ -1,0 +1,24 @@
+{
+  "title": "Clip Embed Editor",
+  "source_artifact": "https://claude.ai/artifact/HtzXgrzehXuUbBgAc8npVo",
+  "source_version": "1796221903-e5b2",
+  "copied_on": "2026-12-02",
+  "contract": "0.2.99",
+  "capabilities": {
+    "assets": {},
+    "db": {},
+    "downloads": {},
+    "mcp": { "servers": [{ "server": "Claude Code Remote", "tools": ["fire_trigger"] }] },
+    "tts": {}
+  },
+  "database": {
+    "collections": { "clips": "data/clips", "groups": "data/groups" }
+  },
+  "assets_dir": "assets",
+  "scheduled_task": {
+    "id": "trig_01N1vTexeianeqJ9FEWMuFB2",
+    "name": "Fill clip details",
+    "prompt_file": "scheduled-task/fill-clip-details.md",
+    "referenced_in": "index.html (DETAILS_TASK)"
+  }
+}
