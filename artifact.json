@@ -8,11 +8,23 @@
     "assets": {},
     "db": {},
     "downloads": {},
-    "mcp": { "servers": [{ "server": "Claude Code Remote", "tools": ["fire_trigger"] }] },
+    "mcp": {
+      "servers": [
+        {
+          "server": "Claude Code Remote",
+          "tools": [
+            "fire_trigger"
+          ]
+        }
+      ]
+    },
     "tts": {}
   },
   "database": {
-    "collections": { "clips": "data/clips", "groups": "data/groups" }
+    "collections": {
+      "clips": "data/clips",
+      "groups": "data/groups"
+    }
   },
   "assets_dir": "assets",
   "scheduled_task": {
@@ -20,5 +32,12 @@
     "name": "Fill clip details",
     "prompt_file": "scheduled-task/fill-clip-details.md",
     "referenced_in": "index.html (DETAILS_TASK)"
+  },
+  "copy_artifact": {
+    "url": "https://claude.ai/artifact/HedjaCXL87WSRi2zFN3Jnu",
+    "published_on": "2026-12-02",
+    "contract": "0.2.100",
+    "asset_id_map": "copy-asset-id-map.json",
+    "note": "Published from index.html. Its asset store holds copies of assets/ under new ids (old id -> new id in the map); its database holds data/ with those ids substituted."
   }
 }

@@ -21,3 +21,10 @@ A full copy of the Claude artifact "Clip Embed Editor"
   (`trig_01N1vTexeianeqJ9FEWMuFB2`), whose prompt targets the original artifact.
 - Some assets are byte-identical duplicates stored under different ids; all are kept so
   every id resolves.
+
+## Copy artifact
+
+A separate artifact was published from this repo's `index.html`:
+https://claude.ai/artifact/HedjaCXL87WSRi2zFN3Jnu. Its assets are copies with new ids;
+`copy-asset-id-map.json` maps each original asset id to the copy's id, and the copy's
+database holds `data/` with those ids substituted.
