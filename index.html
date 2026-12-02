@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Orbitron:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..300,0..1,0&display=block">
 <style>
 /* Icons: Material Symbols Rounded, weight 300. Write the icon's name as the element's text. */
@@ -457,6 +457,7 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
               <option value="sans">Clean sans</option>
               <option value="condensed">Bold condensed caps</option>
               <option value="heavy">Heavy headline caps</option>
+              <option value="scifi">Sci-fi (Orbitron, as on the cover)</option>
             </select></div>
         <label class="check" for="optKen"><input id="optKen" type="checkbox"> Ken Burns effect on clip images</label>
       </section>
@@ -479,6 +480,7 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
         <section class="group" aria-labelledby="attrHead">
           <h2 id="attrHead">Attribution</h2>
           <label class="check" for="optAttr"><input id="optAttr" type="checkbox" checked> Show attribution</label>
+          <label class="check" for="optBigAv"><input id="optBigAv" type="checkbox"> Large Transition Avatars</label>
           <p class="note">The line under the video: the channel's picture and name (or the clip's attribution), the date and the More menu. Off hides the whole line.</p>
         </section>
       <section class="group" aria-labelledby="scrubHead">
@@ -504,6 +506,8 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
         <label class="check" for="optCover"><input id="optCover" type="checkbox" checked> Show a cover page before playing</label>
         <label class="sub" for="optIntro">Intro</label>
         <textarea class="text-area" id="optIntro" rows="3" maxlength="2000" placeholder="Read aloud before the first clip plays (optional)"></textarea>
+        <label class="sub" for="optCoverFont">Cover font</label>
+        <div class="field-in"><select id="optCoverFont"><option value="">Standard</option><option value="scifi">Sci-fi (Orbitron)</option></select></div>
         <label class="sub" for="optNoun">Call them</label>
         <div class="field-in"><select id="optNoun"><option value="takes">Takes</option><option value="clips">Clips</option></select></div>
         <label class="check" for="optThumbs"><input id="optThumbs" type="checkbox" checked> Show clip thumbnails</label>
@@ -675,7 +679,7 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
           if (typeof gs.options === 'string' && gs.options) localStorage.setItem('prototype-shell:options:' + g, gs.options);
           if (typeof gs.size === 'string' && gs.size) localStorage.setItem('prototype-shell:embed-size:' + g, gs.size);
         });
-        localStorage.setItem('prototype-shell:options', JSON.stringify({ channels: !!BAKED.settings.showChannels, angle: BAKED.settings.channelAngle, prompt: typeof BAKED.settings.prompt === 'string' ? BAKED.settings.prompt : '', showPrompt: BAKED.settings.showPrompt !== false, intro: typeof BAKED.settings.intro === 'string' ? BAKED.settings.intro : '', bg: BAKED.settings.background, fancy: !!BAKED.settings.fancyBackground, bgAlpha: BAKED.settings.backgroundOpacity, pageBg: BAKED.settings.pageBackground, bleed: !!BAKED.settings.fullBleed, music: typeof BAKED.settings.backgroundTrack === 'string' ? BAKED.settings.backgroundTrack : '', musicStart: Number(BAKED.settings.backgroundTrackStart) > 0 ? Number(BAKED.settings.backgroundTrackStart) : 0, noun: BAKED.settings.noun === 'clips' ? 'clips' : 'takes', delay: Number(BAKED.settings.quoteDelay) > 0 ? Number(BAKED.settings.quoteDelay) : 0, image: Number(BAKED.settings.quoteImage) > 0 ? Number(BAKED.settings.quoteImage) : 0, ken: !!BAKED.settings.kenBurns, carousel: !!BAKED.settings.coverCarousel, coverPlay: BAKED.settings.coverVideo !== false, scrubText: !!BAKED.settings.scrubberText, cover: BAKED.settings.coverPage !== false, coverThumbs: BAKED.settings.coverThumbnails !== false, coverBg: typeof BAKED.settings.coverBackground === 'string' ? BAKED.settings.coverBackground : '', coverBgType: BAKED.settings.coverBackgroundType === 'video' ? 'video' : 'image', cueOn: BAKED.settings.audioCue !== false, hold: typeof BAKED.settings.quoteHold === 'number' ? BAKED.settings.quoteHold : 3.5, scrubber: BAKED.settings.showScrubber !== false, shape: BAKED.settings.videoShape === '16:9' || BAKED.settings.videoShape === '9:16' ? BAKED.settings.videoShape : '', controls: BAKED.settings.playerControls !== false, attribution: BAKED.settings.showAttribution !== false, playlist: typeof BAKED.settings.playlist === 'string' ? BAKED.settings.playlist : '' }));
+        localStorage.setItem('prototype-shell:options', JSON.stringify({ channels: !!BAKED.settings.showChannels, angle: BAKED.settings.channelAngle, prompt: typeof BAKED.settings.prompt === 'string' ? BAKED.settings.prompt : '', showPrompt: BAKED.settings.showPrompt !== false, intro: typeof BAKED.settings.intro === 'string' ? BAKED.settings.intro : '', bg: BAKED.settings.background, fancy: !!BAKED.settings.fancyBackground, bgAlpha: BAKED.settings.backgroundOpacity, pageBg: BAKED.settings.pageBackground, bleed: !!BAKED.settings.fullBleed, music: typeof BAKED.settings.backgroundTrack === 'string' ? BAKED.settings.backgroundTrack : '', musicStart: Number(BAKED.settings.backgroundTrackStart) > 0 ? Number(BAKED.settings.backgroundTrackStart) : 0, noun: BAKED.settings.noun === 'clips' ? 'clips' : 'takes', delay: Number(BAKED.settings.quoteDelay) > 0 ? Number(BAKED.settings.quoteDelay) : 0, image: Number(BAKED.settings.quoteImage) > 0 ? Number(BAKED.settings.quoteImage) : 0, ken: !!BAKED.settings.kenBurns, carousel: !!BAKED.settings.coverCarousel, coverPlay: BAKED.settings.coverVideo !== false, coverFont: BAKED.settings.coverFont === 'scifi' ? 'scifi' : '', bigAvatar: !!BAKED.settings.largeTransitionAvatars, scrubText: !!BAKED.settings.scrubberText, cover: BAKED.settings.coverPage !== false, coverThumbs: BAKED.settings.coverThumbnails !== false, coverBg: typeof BAKED.settings.coverBackground === 'string' ? BAKED.settings.coverBackground : '', coverBgType: BAKED.settings.coverBackgroundType === 'video' ? 'video' : 'image', cueOn: BAKED.settings.audioCue !== false, hold: typeof BAKED.settings.quoteHold === 'number' ? BAKED.settings.quoteHold : 3.5, scrubber: BAKED.settings.showScrubber !== false, shape: BAKED.settings.videoShape === '16:9' || BAKED.settings.videoShape === '9:16' ? BAKED.settings.videoShape : '', controls: BAKED.settings.playerControls !== false, attribution: BAKED.settings.showAttribution !== false, playlist: typeof BAKED.settings.playlist === 'string' ? BAKED.settings.playlist : '' }));
         localStorage.setItem('prototype-shell:baked', BAKED.stamp);
       }
     } catch (e) {}
@@ -796,6 +800,8 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
     ken: LOCAL ? !!BAKED.settings.kenBurns : false,   // the clip's still image drifts (Ken Burns) while it is shown
     carousel: LOCAL ? !!BAKED.settings.coverCarousel : false,   // the cover's thumbnails run as an endless carousel
     coverPlay: LOCAL ? BAKED.settings.coverVideo !== false : true,   // video runs on the cover page before play is pressed
+    coverFont: LOCAL && BAKED.settings.coverFont === 'scifi' ? 'scifi' : '',   // the cover page's typeface ('' = the standard one)
+    bigAvatar: LOCAL ? !!BAKED.settings.largeTransitionAvatars : false,   // the channel's picture above a clip's transition text
     scrubText: LOCAL ? !!BAKED.settings.scrubberText : false,   // transition text (and attribution) under each clip's line
     coverThumbs: LOCAL ? BAKED.settings.coverThumbnails !== false : true,   // the row of the clips' thumbnails on the cover page
     coverBg: LOCAL && /^[0-9a-f]{32}$/.test(String(BAKED.settings.coverBackground)) ? BAKED.settings.coverBackground : '',   // an uploaded image or video behind the cover page (an asset id)
@@ -812,7 +818,7 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
   };
   try {
     var savedOpts = JSON.parse(localStorage.getItem(OPTS_KEY) || 'null');
-    if (savedOpts) { opts.channels = !!savedOpts.channels; opts.angle = angleOf(savedOpts.angle); if (typeof savedOpts.prompt === 'string') opts.prompt = savedOpts.prompt; if (typeof savedOpts.showPrompt === 'boolean') opts.showPrompt = savedOpts.showPrompt; if (typeof savedOpts.intro === 'string') opts.intro = savedOpts.intro; if (savedOpts.bg) opts.bg = colorOf(savedOpts.bg); opts.fancy = !!savedOpts.fancy; opts.bleed = !!savedOpts.bleed; if (typeof savedOpts.cueOn === 'boolean') opts.cueOn = savedOpts.cueOn; if (typeof savedOpts.hold === 'number' && savedOpts.hold >= 0 && savedOpts.hold <= 10) opts.hold = savedOpts.hold; if (typeof savedOpts.scrubber === 'boolean') opts.scrubber = savedOpts.scrubber; if (savedOpts.shape === '16:9' || savedOpts.shape === '9:16' || savedOpts.shape === '') opts.shape = savedOpts.shape; opts.shapeFree = !!savedOpts.shapeFree; if (typeof savedOpts.controls === 'boolean') opts.controls = savedOpts.controls; if (typeof savedOpts.attribution === 'boolean') opts.attribution = savedOpts.attribution; if (typeof savedOpts.playlist === 'string') opts.playlist = savedOpts.playlist; if (typeof savedOpts.cover === 'boolean') opts.cover = savedOpts.cover; if (typeof savedOpts.coverPlay === 'boolean') opts.coverPlay = savedOpts.coverPlay; if (typeof savedOpts.carousel === 'boolean') opts.carousel = savedOpts.carousel; if (typeof savedOpts.ken === 'boolean') opts.ken = savedOpts.ken; if (typeof savedOpts.image === 'number' && savedOpts.image >= 0 && savedOpts.image <= 8) opts.image = savedOpts.image; if (typeof savedOpts.scrubText === 'boolean') opts.scrubText = savedOpts.scrubText; if (typeof savedOpts.delay === 'number' && savedOpts.delay >= 0 && savedOpts.delay <= 8) opts.delay = savedOpts.delay; if (savedOpts.noun === 'clips' || savedOpts.noun === 'takes') opts.noun = savedOpts.noun; if (typeof savedOpts.musicStart === 'number' && savedOpts.musicStart >= 0) opts.musicStart = savedOpts.musicStart; if (typeof savedOpts.music === 'string' && (savedOpts.music === '' || /^[0-9a-f]{32}$/.test(savedOpts.music))) opts.music = savedOpts.music; if (typeof savedOpts.coverThumbs === 'boolean') opts.coverThumbs = savedOpts.coverThumbs; if (typeof savedOpts.coverBg === 'string' && /^[0-9a-f]{32}$/.test(savedOpts.coverBg)) { opts.coverBg = savedOpts.coverBg; opts.coverBgType = savedOpts.coverBgType === 'video' ? 'video' : 'image'; } else if (savedOpts.coverBg === '') opts.coverBg = ''; opts.bgAlpha = alphaOf(savedOpts.bgAlpha); if (savedOpts.pageBg) opts.pageBg = colorOf(savedOpts.pageBg); }
+    if (savedOpts) { opts.channels = !!savedOpts.channels; opts.angle = angleOf(savedOpts.angle); if (typeof savedOpts.prompt === 'string') opts.prompt = savedOpts.prompt; if (typeof savedOpts.showPrompt === 'boolean') opts.showPrompt = savedOpts.showPrompt; if (typeof savedOpts.intro === 'string') opts.intro = savedOpts.intro; if (savedOpts.bg) opts.bg = colorOf(savedOpts.bg); opts.fancy = !!savedOpts.fancy; opts.bleed = !!savedOpts.bleed; if (typeof savedOpts.cueOn === 'boolean') opts.cueOn = savedOpts.cueOn; if (typeof savedOpts.hold === 'number' && savedOpts.hold >= 0 && savedOpts.hold <= 10) opts.hold = savedOpts.hold; if (typeof savedOpts.scrubber === 'boolean') opts.scrubber = savedOpts.scrubber; if (savedOpts.shape === '16:9' || savedOpts.shape === '9:16' || savedOpts.shape === '') opts.shape = savedOpts.shape; opts.shapeFree = !!savedOpts.shapeFree; if (typeof savedOpts.controls === 'boolean') opts.controls = savedOpts.controls; if (typeof savedOpts.attribution === 'boolean') opts.attribution = savedOpts.attribution; if (typeof savedOpts.playlist === 'string') opts.playlist = savedOpts.playlist; if (typeof savedOpts.cover === 'boolean') opts.cover = savedOpts.cover; if (typeof savedOpts.bigAvatar === 'boolean') opts.bigAvatar = savedOpts.bigAvatar; if (savedOpts.coverFont === 'scifi' || savedOpts.coverFont === '') opts.coverFont = savedOpts.coverFont; if (typeof savedOpts.coverPlay === 'boolean') opts.coverPlay = savedOpts.coverPlay; if (typeof savedOpts.carousel === 'boolean') opts.carousel = savedOpts.carousel; if (typeof savedOpts.ken === 'boolean') opts.ken = savedOpts.ken; if (typeof savedOpts.image === 'number' && savedOpts.image >= 0 && savedOpts.image <= 8) opts.image = savedOpts.image; if (typeof savedOpts.scrubText === 'boolean') opts.scrubText = savedOpts.scrubText; if (typeof savedOpts.delay === 'number' && savedOpts.delay >= 0 && savedOpts.delay <= 8) opts.delay = savedOpts.delay; if (savedOpts.noun === 'clips' || savedOpts.noun === 'takes') opts.noun = savedOpts.noun; if (typeof savedOpts.musicStart === 'number' && savedOpts.musicStart >= 0) opts.musicStart = savedOpts.musicStart; if (typeof savedOpts.music === 'string' && (savedOpts.music === '' || /^[0-9a-f]{32}$/.test(savedOpts.music))) opts.music = savedOpts.music; if (typeof savedOpts.coverThumbs === 'boolean') opts.coverThumbs = savedOpts.coverThumbs; if (typeof savedOpts.coverBg === 'string' && /^[0-9a-f]{32}$/.test(savedOpts.coverBg)) { opts.coverBg = savedOpts.coverBg; opts.coverBgType = savedOpts.coverBgType === 'video' ? 'video' : 'image'; } else if (savedOpts.coverBg === '') opts.coverBg = ''; opts.bgAlpha = alphaOf(savedOpts.bgAlpha); if (savedOpts.pageBg) opts.pageBg = colorOf(savedOpts.pageBg); }
   } catch (e) {}
   opts.playlist = '';   // (the second, plain YouTube embed beside the clip embed has been removed)
   var optPrompt = document.getElementById('optPrompt');
@@ -1024,6 +1030,22 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
     try { localStorage.setItem(OPTS_KEY, JSON.stringify(opts)); } catch (e) {}
     renderEmbed();
   });
+  // The cover page's typeface: the standard one, or a wide, geometric science-fiction face
+  var optCoverFont = document.getElementById('optCoverFont');
+  optCoverFont.value = opts.coverFont;
+  optCoverFont.addEventListener('change', function () {
+    opts.coverFont = optCoverFont.value === 'scifi' ? 'scifi' : '';
+    try { localStorage.setItem(OPTS_KEY, JSON.stringify(opts)); } catch (e) {}
+    renderEmbed();
+  });
+  // Large transition avatars: the channel's picture, in a circle, above a clip's transition text
+  var optBigAv = document.getElementById('optBigAv');
+  optBigAv.checked = opts.bigAvatar;
+  optBigAv.addEventListener('change', function () {
+    opts.bigAvatar = optBigAv.checked;
+    try { localStorage.setItem(OPTS_KEY, JSON.stringify(opts)); } catch (e) {}
+    renderEmbed();
+  });
   var optNoun = document.getElementById('optNoun');
   optNoun.value = opts.noun;
   optNoun.addEventListener('change', function () {
@@ -1146,7 +1168,7 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
   var GROUP_KEY = 'prototype-shell:group', GROUPS_KEY = 'prototype-shell:groups';
   try { curGroup = localStorage.getItem(GROUP_KEY) || ''; } catch (e) {}
   // Each group has its own font for transition text (and for intro text shown the same way)
-  function fontOf(v) { return v === 'sans' || v === 'condensed' || v === 'heavy' ? v : 'serif'; }
+  function fontOf(v) { return v === 'sans' || v === 'condensed' || v === 'heavy' || v === 'scifi' ? v : 'serif'; }
   function groupFont() { for (var i = 0; i < groups.length; i++) if (groups[i].id === curGroup) return groups[i].font || 'serif'; return 'serif'; }
   function groupOf(c) { var g = str(c.group); for (var i = 0; i < groups.length; i++) if (groups[i].id === g) return g; return groups[0] ? groups[0].id : ''; }
   function applyGroup() {
@@ -1352,11 +1374,11 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
     var shown = opts.showPrompt ? opts.prompt.trim() : '';   // the prompt as the embed shows it
     var coverBg = !opts.coverBg ? '' : LOCAL ? (localFiles[opts.coverBg] || '') : '/_blob/' + opts.coverBg;
     var music = opts.music && musicFor === opts.music ? musicUrl : '';
-    var key = JSON.stringify([opts.coverPlay, opts.carousel, opts.ken, opts.image, opts.scrubText, opts.delay, opts.noun, groupFont(), music, opts.musicStart, opts.channels, opts.angle, opts.fancy, opts.cover, opts.coverThumbs, coverBg, opts.coverBgType, opts.cueOn, opts.controls, opts.attribution, opts.scrubber, opts.shape, shown, opts.prompt.trim(), opening, list.map(function (c) { return [c.fill, c.zoom, c.videoId, c.src, c.start, c.end, c.toEnd, c.quote, c.quoteBg, c.quoteBgVideo, c.upright, c.openEnd, c.pic, c.picTall, c.title, c.channel, c.intro, !!c.thumb, !!c.avatar, c.published]; }), !!ttsVoice]);
+    var key = JSON.stringify([opts.bigAvatar, opts.coverFont, opts.coverPlay, opts.carousel, opts.ken, opts.image, opts.scrubText, opts.delay, opts.noun, groupFont(), music, opts.musicStart, opts.channels, opts.angle, opts.fancy, opts.cover, opts.coverThumbs, coverBg, opts.coverBgType, opts.cueOn, opts.controls, opts.attribution, opts.scrubber, opts.shape, shown, opts.prompt.trim(), opening, list.map(function (c) { return [c.fill, c.zoom, c.videoId, c.src, c.start, c.end, c.toEnd, c.quote, c.quoteBg, c.quoteBgVideo, c.upright, c.openEnd, c.pic, c.picTall, c.title, c.channel, c.intro, !!c.thumb, !!c.avatar, c.published]; }), !!ttsVoice]);
     if (key === embedKey) return;
     embedKey = key;
     // A downloaded copy reads intros with the browser's own voice; here Claude's voice does, where it is offered
-    var widgetOpts = { channels: opts.channels, angle: opts.angle, prompt: shown, title: opts.prompt.trim(), opening: opening, bg: opts.bg, bgAlpha: opts.bgAlpha, pageBg: behind(), fancy: opts.fancy, bleed: opts.bleed, shape: opts.shape, coverVideo: opts.coverPlay, carousel: opts.carousel, ken: opts.ken, image: opts.image, scrubText: opts.scrubText, delay: opts.delay, noun: opts.noun, qfont: groupFont(), music: music, musicStart: opts.musicStart, cover: opts.cover, thumbs: opts.coverThumbs, coverBg: coverBg, coverBgVideo: opts.coverBgType === 'video', controls: opts.controls, attribution: opts.attribution, scrubber: opts.scrubber, hold: opts.hold, cue: opts.cueOn ? CUE_SRC : null };
+    var widgetOpts = { channels: opts.channels, angle: opts.angle, prompt: shown, title: opts.prompt.trim(), opening: opening, bg: opts.bg, bgAlpha: opts.bgAlpha, pageBg: behind(), fancy: opts.fancy, bleed: opts.bleed, shape: opts.shape, bigAvatar: opts.bigAvatar, coverFont: opts.coverFont, coverVideo: opts.coverPlay, carousel: opts.carousel, ken: opts.ken, image: opts.image, scrubText: opts.scrubText, delay: opts.delay, noun: opts.noun, qfont: groupFont(), music: music, musicStart: opts.musicStart, cover: opts.cover, thumbs: opts.coverThumbs, coverBg: coverBg, coverBgVideo: opts.coverBgType === 'video', controls: opts.controls, attribution: opts.attribution, scrubber: opts.scrubber, hold: opts.hold, cue: opts.cueOn ? CUE_SRC : null };
     if (!LOCAL) widgetOpts.speaker = ttsVoice || false;
     widgetOpts.onEnd = function () { if (typeof mixEnd === 'function') mixEnd(); };
     // A downloaded copy keeps a video's length once the player has reported it (quietly: the embed
@@ -1442,12 +1464,15 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
     // A clip's pull quote, when it has one, is the transition slide in place of the picture
     '.w-intro.w-quote { display: grid; place-items: center; background: var(--w-bg, #000); color: var(--w-fg, #fff); }',
     '.w-q { box-sizing: border-box; max-width: 100%; max-height: 100%; padding: 8% 9%; overflow: hidden; text-align: center; text-wrap: balance; overflow-wrap: anywhere; font: 600 max(13px, calc(var(--qu, 4px) * 4.3))/1.3 Georgia, "Times New Roman", serif; }',
+    '.w-q .w-qav { display: block; width: max(44px, calc(var(--qu, 4px) * 16)); aspect-ratio: 1; height: auto; max-width: none; margin: 0 auto 0.7em; border-radius: 50%; object-fit: cover; background: #222; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2); }',
     '.w-q small { display: block; margin-top: 0.9em; font: 500 max(11px, calc(var(--qu, 4px) * 3))/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; opacity: 0.7; }',
     '.w-intro:not(.w-quote) .w-q { display: none; }',
     // The group's choice of font for this text
     '.w-q.w-qf-sans { font: 700 max(14px, calc(var(--qu, 4px) * 4.6))/1.25 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.01em; }',
     '.w-q.w-qf-condensed { font: 400 max(20px, calc(var(--qu, 4px) * 8.3))/1.02 "Bebas Neue", "Arial Narrow", Impact, sans-serif; letter-spacing: 0.02em; text-transform: uppercase; }',
     '.w-q.w-qf-heavy { font: 400 max(18px, calc(var(--qu, 4px) * 6.9))/1.12 Anton, Impact, "Arial Narrow", sans-serif; letter-spacing: 0.01em; text-transform: uppercase; }',
+    '.w-q.w-qf-scifi { font: 700 max(15px, calc(var(--qu, 4px) * 5.6))/1.3 Orbitron, "Eurostile", "Arial Black", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #eef3ff; text-shadow: 0 0 0.1em #cfe0ff, 0 0 0.35em #4f9dff, 0 0 0.85em #7a5cff, 0 0 1.6em rgba(140, 80, 255, 0.55); }',
+    '.w-q.w-qf-scifi small { letter-spacing: 0.02em; text-transform: none; text-shadow: none; }',
     '.w-q.w-qf-condensed small, .w-q.w-qf-heavy small { letter-spacing: 0.04em; text-transform: none; }',
     // An intro script on the slide, lit word by word as it is read (like lyrics)
     '.w-intro.w-lyric .w-q { font: 600 max(13px, calc(var(--qu, 4px) * 4.1))/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }',
@@ -1512,6 +1537,15 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
     // Cover page: laid out for a 400 x 400 box and scaled as one piece (--k) to fit whatever size the box is
     '.w-cover { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; overflow: hidden; background: transparent; color: var(--w-fg, #fff); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }',
     '.w-cover.w-gone { opacity: 0; visibility: hidden; }',
+    // The sci-fi cover face: wide capitals, so the headline is set a little smaller and more open to keep its length in hand
+    /* The sci-fi cover headline: wide capitals in a cool light, blue running to purple, over a faint
+       copy of itself smeared sideways like a motion blur. It isn't trimmed to a number of lines, so
+       nothing of it or its glow is cut off, and it sits a little higher than the standard headline. */
+    '.w-cf-scifi .w-ctext { transform: translateY(-14px); }',
+    '.w-cf-scifi .w-ctitle { position: relative; z-index: 0; isolation: isolate; display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; font-family: Orbitron, "Eurostile", "Arial Black", system-ui, sans-serif; font-weight: 700; font-size: calc(28px * var(--kt, 1)); line-height: 1.22; letter-spacing: 0.06em; text-transform: uppercase; color: #eef3ff; text-shadow: 0 0 0.1em #cfe0ff, 0 0 0.35em #4f9dff, 0 0 0.85em #7a5cff, 0 0 1.6em rgba(140, 80, 255, 0.55); }',
+    '.w-cf-scifi .w-ctitle::before { content: attr(data-t); position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #3fa9ff, #9a5cff); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; opacity: 0.5; filter: url(#w-hblur); transform: scaleX(1.05); pointer-events: none; }',
+    '.w-cf-scifi.w-nothumb .w-ctitle { font-size: calc(34px * var(--kt, 1)); }',
+    '.w-cf-scifi .w-cplay { color: #eef3ff; filter: drop-shadow(0 0 6px #6a7dff); }',
     '.w-cover:not(.w-gone):not(.w-leaving) { transition: opacity 0.6s ease, visibility 0s; }',   // (coming back, it is visible at once and fades in; only on the way out does the hiding wait for the fade)
     // The end of the mix: everything of the player fades out, ahead of the cover's return
     '.w-ending > .w-top, .w-ending > .w-scrub, .w-ending > .w-labels, .w-ending > .w-ctl, .w-ending > .w-more, .w-ending > .w-qfull { opacity: 0 !important; transition: opacity 0.55s ease !important; }',
@@ -1529,8 +1563,8 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
     '.w-swap > .w-labels { opacity: 0; pointer-events: none; }',
     '.w-keep.w-keep.w-idle:not(:focus-within) > .w-labels { opacity: 1; }',
     '@media (hover: hover) {',
-    '  .w-here > .w-top > .w-prompt, .w-here > .w-top > .w-chan, .w-here > .w-labels, .w-here > .w-ctl, .w-here > .w-more { transition: opacity 0.2s ease; }',
-    '  .w-idle:not(:focus-within) > .w-top > .w-prompt, .w-idle:not(:focus-within) > .w-top > .w-chan, .w-idle:not(:focus-within) > .w-labels, .w-idle:not(:focus-within) > .w-ctl, .w-idle:not(:focus-within) > .w-more { opacity: 0; transition: opacity 0.3s ease; }',   // (a quick fade; the 3 second wait before it is kept by the script, see idleWatch)
+    '  .w-here > .w-top > .w-prompt, .w-here > .w-labels, .w-here > .w-ctl, .w-here > .w-more { transition: opacity 0.2s ease; }',
+    '  .w-idle:not(:focus-within) > .w-top > .w-prompt, .w-idle:not(:focus-within) > .w-labels, .w-idle:not(:focus-within) > .w-ctl, .w-idle:not(:focus-within) > .w-more { opacity: 0; transition: opacity 0.3s ease; }',   // (a quick fade; the 3 second wait before it is kept by the script, see idleWatch)
     // (transition text under the scrubber, with controls: hidden while the controls show, and in their place once they have gone)
     '    .w-swap.w-idle2:not(:focus-within) > .w-labels { opacity: 1; pointer-events: auto; transition: opacity 0.3s ease; }',   // (only once the controls have gone completely: their fade ends at 3.3s)
     // (the scrubber stays, and settles into the middle of the room the controls leave under the video)
@@ -2285,6 +2319,8 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
       capQ.textContent = '';
       if (lyr) lyricSet(idx);
       if (quote) {
+        // (large transition avatars: the channel's picture leads the text)
+        if (opts && opts.bigAvatar && clips[idx].avatar) { var qav = document.createElement('img'); qav.className = 'w-qav'; qav.alt = ''; qav.src = clips[idx].avatar; capQ.appendChild(qav); }
         capQ.appendChild(document.createTextNode(quote.trim()));   // (as typed: no quotation marks are added)
         if (clips[idx].channel) { var by = document.createElement('small'); by.textContent = clips[idx].channel; capQ.appendChild(by); }
       }
@@ -2825,7 +2861,7 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
 
     /* Cover page: what the embed shows when it loads. Nothing plays until its button is pressed.
        Drifting rows of the clips' thumbnails, then the channel, the prompt as the title, and how much there is. */
-    var cover = document.createElement('div'); cover.className = 'w-cover';
+    var cover = document.createElement('div'); cover.className = 'w-cover' + (opts && opts.coverFont === 'scifi' ? ' w-cf-scifi' : '');
     var cin = document.createElement('div'); cin.className = 'w-cin';
     // One picture per source video: its saved thumbnail, or (beside a real player) YouTube's own
     var pics = [], seenVid = {};
@@ -2875,6 +2911,7 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
     var seconds = 0;
     clips.forEach(function (c, i) { seconds += len(i); });
     line('w-ctitle', opts && opts.title);
+    if (ctext.firstChild && ctext.firstChild.className === 'w-ctitle') ctext.firstChild.setAttribute('data-t', ctext.firstChild.textContent);   // (for the blurred copy behind the sci-fi headline)
     // (the total is left out while any clip runs to the end of a video whose length isn't known: a guess would be wrong)
     var unsure = clips.some(function (c) { return c.openEnd; });
     line('w-cmeta', (clips.length - open) + ' ' + (clips.length - open === 1 ? ONE : MANY) + (unsure ? '' : ' \u00b7 ' + clock(seconds)));
@@ -2896,6 +2933,14 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
     if (showAttr && cavs.children.length) { if (showThumbs) { strips.appendChild(cavs); strips.classList.add('w-hasav'); } else cin.appendChild(cavs); }
     cin.appendChild(ctext); cin.appendChild(cplay);
     cover.appendChild(cin);
+    /* The sci-fi headline. A filter that blurs along the horizontal only (its motion-blur backing),
+       behind the text. */
+    if (opts && opts.coverFont === 'scifi') {
+      var fx = document.createElement('div');
+      fx.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+      fx.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true"><filter id="w-hblur" x="-60%" y="-20%" width="220%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="11 0.8"/></filter></svg>';
+      cover.appendChild(fx);
+    }
     // Everything under the cover is out of reach until it is gone
     var under = [top, bar, labels, ctl, listBtn, moreBtn].filter(Boolean);
     under.forEach(function (el) { el.inert = true; });
@@ -3715,7 +3760,7 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
   function pageHtml() {
     var baked = {
       stamp: new Date().toISOString(),
-      settings: { embed: { width: size.w, height: size.h }, showChannels: opts.channels, channelAngle: opts.angle, prompt: opts.prompt, showPrompt: opts.showPrompt, intro: opts.intro, background: opts.bg, backgroundOpacity: opts.bgAlpha, fancyBackground: opts.fancy, fullBleed: opts.bleed, audioCue: opts.cueOn, quoteHold: opts.hold, showScrubber: opts.scrubber, videoShape: opts.shape, playerControls: opts.controls, showAttribution: opts.attribution, coverVideo: opts.coverPlay, coverCarousel: opts.carousel, kenBurns: opts.ken, quoteImage: opts.image, scrubberText: opts.scrubText, quoteDelay: opts.delay, noun: opts.noun, backgroundTrack: opts.music, backgroundTrackStart: opts.musicStart, coverPage: opts.cover, coverThumbnails: opts.coverThumbs, coverBackground: opts.coverBg, coverBackgroundType: opts.coverBgType, playlist: opts.playlist, pageBackground: opts.pageBg },
+      settings: { embed: { width: size.w, height: size.h }, showChannels: opts.channels, channelAngle: opts.angle, prompt: opts.prompt, showPrompt: opts.showPrompt, intro: opts.intro, background: opts.bg, backgroundOpacity: opts.bgAlpha, fancyBackground: opts.fancy, fullBleed: opts.bleed, audioCue: opts.cueOn, quoteHold: opts.hold, showScrubber: opts.scrubber, videoShape: opts.shape, playerControls: opts.controls, showAttribution: opts.attribution, largeTransitionAvatars: opts.bigAvatar, coverFont: opts.coverFont, coverVideo: opts.coverPlay, coverCarousel: opts.carousel, kenBurns: opts.ken, quoteImage: opts.image, scrubberText: opts.scrubText, quoteDelay: opts.delay, noun: opts.noun, backgroundTrack: opts.music, backgroundTrackStart: opts.musicStart, coverPage: opts.cover, coverThumbnails: opts.coverThumbs, coverBackground: opts.coverBg, coverBackgroundType: opts.coverBgType, playlist: opts.playlist, pageBackground: opts.pageBg },
       groups: groups.map(function (g) { return { id: g.id, name: g.name, order: g.order, font: g.font }; }),
       currentGroup: curGroup,
       groupSettings: (function () { var out = {}; groupKeep(curGroup); groups.forEach(function (g) { try { var o = localStorage.getItem(OPTS_KEY + ':' + g.id), z = localStorage.getItem(SIZE_KEY + ':' + g.id); if (o || z) out[g.id] = { options: o || '', size: z || '' }; } catch (e) {} }); return out; })(),
@@ -3934,7 +3979,7 @@ try { document.getElementById('app').classList.toggle('collapsed', localStorage.
         format: 'embed-prototype',
         version: 1,
         exportedAt: new Date().toISOString(),
-        settings: { embed: { width: size.w, height: size.h }, showChannels: opts.channels, channelAngle: opts.angle, prompt: opts.prompt, showPrompt: opts.showPrompt, intro: opts.intro, background: opts.bg, backgroundOpacity: opts.bgAlpha, fancyBackground: opts.fancy, fullBleed: opts.bleed, audioCue: opts.cueOn, quoteHold: opts.hold, showScrubber: opts.scrubber, videoShape: opts.shape, playerControls: opts.controls, showAttribution: opts.attribution, coverVideo: opts.coverPlay, coverCarousel: opts.carousel, kenBurns: opts.ken, quoteImage: opts.image, scrubberText: opts.scrubText, quoteDelay: opts.delay, noun: opts.noun, backgroundTrack: opts.music, backgroundTrackStart: opts.musicStart, coverPage: opts.cover, coverThumbnails: opts.coverThumbs, coverBackground: opts.coverBg, coverBackgroundType: opts.coverBgType, playlist: opts.playlist, pageBackground: opts.pageBg },
+        settings: { embed: { width: size.w, height: size.h }, showChannels: opts.channels, channelAngle: opts.angle, prompt: opts.prompt, showPrompt: opts.showPrompt, intro: opts.intro, background: opts.bg, backgroundOpacity: opts.bgAlpha, fancyBackground: opts.fancy, fullBleed: opts.bleed, audioCue: opts.cueOn, quoteHold: opts.hold, showScrubber: opts.scrubber, videoShape: opts.shape, playerControls: opts.controls, showAttribution: opts.attribution, largeTransitionAvatars: opts.bigAvatar, coverFont: opts.coverFont, coverVideo: opts.coverPlay, coverCarousel: opts.carousel, kenBurns: opts.ken, quoteImage: opts.image, scrubberText: opts.scrubText, quoteDelay: opts.delay, noun: opts.noun, backgroundTrack: opts.music, backgroundTrackStart: opts.musicStart, coverPage: opts.cover, coverThumbnails: opts.coverThumbs, coverBackground: opts.coverBg, coverBackgroundType: opts.coverBgType, playlist: opts.playlist, pageBackground: opts.pageBg },
         content: {
           groups: groups.map(function (g) { return { id: g.id, name: g.name }; }),
           clips: allClips.map(function (c) { return { group: groupOf(c), url: c.url, videoId: c.videoId, asset: c.asset, file: c.file, thumbHd: c.thumbHd, thumbTall: c.thumbTall, start: c.start, end: c.end, intro: str(c.intro), attribution: str(c.attribution), quote: str(c.quote), quoteBg: c.quoteBg, quoteBgType: c.quoteBgType, quoteBgName: c.quoteBgName, zoom: c.zoom, fill: c.fill, toEnd: !!c.toEnd, title: str(c.title), channel: str(c.channel) }; })

@@ -5,7 +5,7 @@ A full copy of the Claude artifact "Clip Embed Editor"
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The published page, exactly as the artifact serves it (version `1796221903-e5b2`). |
+| `index.html` | The published page, exactly as the artifact serves it (version `1796226297-d970`). |
 | `artifact.json` | Publish settings: runtime contract and declared capabilities (assets, db, downloads, mcp, tts). |
 | `data/clips/*.json`, `data/groups/*.json` | The page's shared database: one file per document, named by document id. |
 | `assets/` | Every file in the artifact's asset store, named `<asset id>.<ext>`. Clips reference them by id (`thumbHd`, `thumbTall`, `quoteBg`); the page loads them from `/_blob/<asset id>`. |
